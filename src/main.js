@@ -103,7 +103,7 @@ function updateStudioAttachmentList(){
 function cleanStudioHtml(html){
  const doc=new DOMParser().parseFromString('<div>'+String(html||'')+'</div>','text/html');
  const allowed=new Set(['DIV','P','BR','H1','H2','H3','STRONG','B','EM','I','U','UL','OL','LI','BLOCKQUOTE','HR','A','IMG']);
- const walk=node=>{[...node.children].forEach(el=>{if(!allowed.has(el.tagName)){el.replaceWith(...el.childNodes);return walk(node);} [...el.attributes].forEach(a=>{if(el.tagName==='IMG'&&['src','alt','data-studio-path'].includes(a.name))return;if(el.tagName==='A'&&a.name==='href'&&/^https:\/\//i.test(a.value))return;el.removeAttribute(a.name);});walk(el);});};
+ const walk=node=>{[...node.children].forEach(el=>{if(!allowed.has(el.tagName)){el.replaceWith(...el.childNodes);return walk(node);} [...el.attributes].forEach(a=>{if(el.tagName==='IMG'&&a.name==='src'&&/^https:\/\//i.test(a.value))return;if(el.tagName==='IMG'&&a.name==='alt')return;if(el.tagName==='IMG'&&a.name==='data-studio-path'&&/^studio\/[0-9a-f-]{36}\/[0-9a-f-]{36}\//i.test(a.value))return;if(el.tagName==='A'&&a.name==='href'&&/^https:\/\//i.test(a.value))return;el.removeAttribute(a.name);});walk(el);});};
  walk(doc.body.firstElementChild);return doc.body.firstElementChild?.innerHTML||'';
 }
 async function hydrateStudioHtml(html){
