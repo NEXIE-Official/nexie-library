@@ -79,3 +79,87 @@
 .badge-upload-label{display:grid;gap:6px;font-size:8px;color:#666}
 .badge-upload-label input{font-size:9px;max-width:100%}
 @media(max-width:650px){.team-roster-grid{grid-template-columns:1fr}.badge-photo-admin-row{grid-template-columns:1fr}.team-person-photo{width:48px;height:58px}.team-roster-card{padding:13px}}
+
+
+/* N·EXIE visual refresh — reference-matched mobile-first login and Team */
+.login-screen{position:fixed;inset:0;z-index:100;background:#fff;display:flex;align-items:center;justify-content:center;overflow:auto;padding:76px 28px 48px}
+.login-panel{position:relative;width:100%;max-width:440px;min-height:calc(100vh - 124px);padding:0;display:flex;align-items:flex-start;justify-content:center}
+.login-form{width:100%;max-width:440px;padding-top:26px}
+.login-brand{font:800 14px Manrope,Arial,sans-serif;letter-spacing:1.2px;margin:0 0 42px;color:#080808}
+.login-brand span+span{font-weight:400;color:#777;margin-left:4px}
+.login-form h1{font:750 clamp(29px,6vw,37px)/1.16 Manrope,Arial,sans-serif;letter-spacing:-1px;margin:0 0 28px;color:#050505}
+.login-subtitle{font-size:17px!important;line-height:1.55!important;color:#111!important;margin:0!important}
+.staff-only{font-size:17px!important;line-height:1.5!important;color:#111!important;margin:0 0 34px!important}
+.login-form form{display:grid;gap:14px}
+.login-field{height:60px;border:1px solid #bdbdbd;display:flex!important;align-items:center;gap:13px;padding:0 14px;font-size:14px!important;color:#555!important;letter-spacing:0!important}
+.login-field span{display:none}
+.login-field:before{content:"✉";font-size:20px;color:#111;width:24px;text-align:center}
+.login-field:has(input[type=password]):before{content:"♙"}
+.login-form input:not([type=checkbox]){height:54px!important;border:0!important;padding:0!important;font-size:14px!important;outline:0!important;flex:1;min-width:0}
+.login-form input::placeholder{color:#555;opacity:1}
+.login-submit{height:40px;background:#050505;color:#fff;border:0;font-size:16px;font-weight:600;margin-top:35px}
+.login-options{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#111;margin:26px 0 4px}
+.login-options label{display:flex;align-items:center;gap:10px;font-weight:600}
+.login-options input{width:17px;height:17px;accent-color:#111}
+.forgot-link{border:0;background:none;padding:0;font-size:11px;font-weight:600;color:#111}
+#loginError{font-size:11px;color:#a22;min-height:16px;margin:0}
+.or-line{font-size:12px;color:#777;margin:10px 0 30px}
+.or-line:before,.or-line:after{width:44%;background:#bbb}
+.sso-button{height:68px;background:#fff;color:#080808;border:1px solid #222;font-size:14px;font-weight:700}
+.login-help{text-align:center;font-size:14px;color:#555;margin:64px 0 0}
+.login-panel footer{display:none}
+.language-wrap{position:absolute;right:-2px;top:-58px;z-index:3}
+.language{position:static;border:0;background:#fff;font-size:16px;font-weight:700;padding:7px 0;display:flex;gap:12px;align-items:center;color:#080808}
+.language span{font-size:20px;font-weight:400}
+.language-menu{position:absolute;right:0;top:38px;min-width:130px;background:#fff;border:1px solid #ddd;box-shadow:0 8px 24px #00000012;display:grid;padding:5px}
+.language-menu[hidden]{display:none}
+.language-menu button{border:0;background:#fff;text-align:left;padding:10px 12px;font-size:13px}
+.language-menu button:hover{background:#f4f1f8}
+.login-mascot{position:fixed;right:20px;bottom:18px;width:66px;height:56px;display:grid;place-items:center;pointer-events:none;opacity:.98}
+.login-mascot img{width:100%;height:100%;object-fit:contain}
+.login-screen .login-panel{background:#fff}
+.team-page{max-width:920px;margin:0 auto}
+.team-page-title{padding:12px 0 18px}
+.team-page-title h1{font:700 28px Manrope,Arial,sans-serif;letter-spacing:-.8px;margin:10px 0 7px}
+.team-page-title>p{font-size:11px;line-height:1.55;color:#555;margin:0 0 9px}
+.team-directory{display:block}
+.team-department{padding:0 0 18px;margin:0 0 8px}
+.team-department-heading{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ededed;padding:0 0 8px;margin:0 0 8px}
+.team-department-heading h2{font:700 15px Manrope,Arial,sans-serif;margin:0;color:#111}
+.team-department-heading span{font-size:9px;color:#888}
+.team-department-description{font-size:10px;line-height:1.55;color:#666;margin:0 0 10px}
+.team-member-list{display:grid;grid-template-columns:1fr}
+.team-person{border:0;border-bottom:1px solid #f0f0f0;padding:7px 3px;min-height:61px;display:flex;align-items:center}
+.team-person-identity{gap:12px}
+.team-person-photo{width:43px;height:43px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:1px solid #ddd;background:#f1f1f1}
+.team-person-placeholder{display:grid;place-items:center;font-size:12px}
+.team-person-identity b{font-size:10px;font-weight:650;color:#111}
+.team-person-identity small{font-size:8px;color:#777;margin-top:3px}
+.team-admin-tools{border-top:1px solid #eee;padding-top:14px;margin:28px 0}
+.team-admin-tools summary{font-size:10px;color:#777;cursor:pointer;letter-spacing:.3px}
+.team-admin-tools[open] summary{margin-bottom:14px}
+.team-admin-tools .form-panel{max-width:none}
+@media(min-width:700px){
+ .login-screen{padding:70px 34px}
+ .login-panel{max-width:440px;min-height:0}
+ .login-form{padding-top:20px}
+ .login-brand{margin-bottom:48px}
+ .login-mascot{width:82px;height:70px;right:28px;bottom:24px}
+ .team-page{padding:0 18px}
+ .team-page-title{padding-top:24px}
+}
+@media(max-width:650px){
+ .login-screen{padding:62px 36px 35px;align-items:flex-start}
+ .login-panel{min-height:calc(100vh - 97px)}
+ .login-form{padding-top:34px}
+ .login-brand{display:none}
+ .login-form h1{font-size:35px;margin:4px 0 30px}
+ .staff-only{margin-bottom:35px!important}
+ .login-submit{margin-top:35px}
+ .login-help{margin-top:62px}
+ .login-mascot{width:50px;height:44px;right:8px;bottom:70px;opacity:.9}
+ .team-page-title{padding-top:10px}
+ .team-page-title h1{font-size:25px}
+ .team-department-heading h2{font-size:13px}
+ .team-person{min-height:57px}
+}
