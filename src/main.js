@@ -92,6 +92,14 @@ function studioEditorPage(){
  const attachments=Array.isArray(d.attachments)?d.attachments:[];
  return '<div class="studio-editor"><div class="studio-editor-top"><button class="text-action" data-studio-back>← My Studio</button><div class="studio-editor-actions"><button class="text-action" data-studio-export>Export PDF</button><button class="primary" data-studio-save>Save changes</button></div></div><div class="studio-editor-meta"><div><div class="eyebrow">'+esc(studioTypeLabels[d.workspace_type]||'PROFESSIONAL FILE')+' / '+esc(d.profession||'')+'</div><input class="studio-title-input" id="studioTitle" value="'+esc(d.title)+'" aria-label="File title"></div><div class="studio-meta-grid"><label>Library<select id="studioLibrary"><option '+(d.library==='N·EXIE'?'selected':'')+'>N·EXIE</option><option '+(d.library==='ZHYT SONG'?'selected':'')+'>ZHYT SONG</option><option '+(d.library==='GATHERVERSE'?'selected':'')+'>GATHERVERSE</option><option '+(d.library==='A.X.S.'?'selected':'')+'>A.X.S.</option></select></label><label>Folder<input id="studioFolder" value="'+esc(d.folder_name||'')+'" placeholder="Library folder"></label><label>Status<select id="studioStatus">'+['draft','assigned','in_progress','submitted','approved'].map(x=>'<option value="'+x+'" '+(d.status===x?'selected':'')+'>'+x.replace('_',' ')+'</option>').join('')+'</select></label>'+(canAssign?'<label>Assigned to<select id="studioAssignee"><option value="">No assignee</option>'+directory.filter(p=>p.account_status==='active').map(p=>'<option value="'+esc(p.id)+'" '+(d.assigned_to===p.id?'selected':'')+'>'+esc(p.full_name)+' — '+esc(p.job_title)+'</option>').join('')+'</select></label>':'')+'</div></div><div class="studio-toolbar"><button type="button" data-studio-command="bold"><b>B</b></button><button type="button" data-studio-command="italic"><i>I</i></button><button type="button" data-studio-command="underline"><u>U</u></button><span></span><button type="button" data-studio-command="formatBlock" data-studio-value="h1">H1</button><button type="button" data-studio-command="formatBlock" data-studio-value="h2">H2</button><button type="button" data-studio-command="insertUnorderedList">• List</button><button type="button" data-studio-command="formatBlock" data-studio-value="blockquote">Quote</button><button type="button" data-studio-command="insertHorizontalRule">― Divider</button><label class="studio-color-tool">Text color<input type="color" id="studioTextColor" value="#222222"></label><label class="studio-upload-tool">＋ Add image<input type="file" accept="image/png,image/jpeg,image/webp" id="studioImageInput"></label><label class="studio-upload-tool">＋ Attach file / PDF<input type="file" id="studioFileInput" multiple></label></div><div class="studio-workbench"><div class="studio-canvas-wrap"><div class="studio-canvas-label">DOCUMENT CANVAS · AUTOSAVE WITH SAVE CHANGES</div><div id="studioCanvas" class="studio-canvas" contenteditable="true" spellcheck="true">'+(d.body_html||'<h1>'+esc(d.title)+'</h1><p>Start creating your work here. Add headings, text, images, references and notes.</p>')+'</div></div><aside class="studio-inspector"><div class="eyebrow">FILE INFORMATION</div><h3>Project details</h3><p><b>Created by</b><br>'+esc(directory.find(p=>p.id===d.owner_id)?.full_name||'You')+'</p><p><b>Assigned to</b><br>'+esc(directory.find(p=>p.id===d.assigned_to)?.full_name||'Not assigned')+'</p><p><b>Profession</b><br>'+esc(d.profession||'General')+'</p><div class="eyebrow studio-attachments-title">ATTACHMENTS ('+attachments.length+')</div><div class="studio-attachments">'+(attachments.map((a,i)=>'<div class="studio-attachment"><span>↳</span><a href="#" data-studio-attachment="'+i+'">'+esc(a.name)+'</a><small>'+esc(a.kind||'File')+'</small></div>').join('')||'<small>No attached files yet.</small>')+'</div><p class="studio-note">Your files are stored in the N·EXIE workspace and remain linked to this document.</p></aside></div></div>';
 }
+
+function updateStudioAttachmentList(){
+ const d=studioCurrentDoc;if(!d)return;const list=$('.studio-attachments');
+ if(list)list.innerHTML=(d.attachments||[]).map((a,i)=>'<div class="studio-attachment"><span>↳</span><a href="#" data-studio-attachment="'+i+'">'+esc(a.name)+'</a><small>'+esc(a.kind||'File')+'</small></div>').join('')||'<small>No attached files yet.</small>';
+ const heading=$('.studio-attachments-title');if(heading)heading.textContent='ATTACHMENTS ('+(d.attachments||[]).length+')';
+ document.querySelectorAll('[data-studio-attachment]').forEach(a=>a.onclick=async e=>{e.preventDefault();const item=studioCurrentDoc?.attachments?.[Number(a.dataset.studioAttachment)];if(!item?.path)return;const {data,error}=await supabase.storage.from('nexie-library-assets').createSignedUrl(item.path,3600);if(error||!data?.signedUrl){alert('Não foi possível abrir este anexo.');return;}window.open(data.signedUrl,'_blank','noopener');});
+}
+
 function cleanStudioHtml(html){
  const doc=new DOMParser().parseFromString('<div>'+String(html||'')+'</div>','text/html');
  const allowed=new Set(['DIV','P','BR','H1','H2','H3','STRONG','B','EM','I','U','UL','OL','LI','BLOCKQUOTE','HR','A','IMG']);
@@ -205,7 +213,7 @@ $('#studioImageInput')?.addEventListener('change',async e=>{
  const attachments=[...(studioCurrentDoc.attachments||[]),{name:file.name,path,kind:'Image',type:file.type,size:file.size}];
  const {error:updateError}=await supabase.from('studio_documents').update({attachments}).eq('id',studioCurrentDoc.id);
  if(updateError){alert('Imagem enviada, mas não foi vinculada ao arquivo: '+updateError.message);return;}
- studioCurrentDoc.attachments=attachments;e.target.value='';render();
+ studioCurrentDoc.attachments=attachments;e.target.value='';updateStudioAttachmentList();
 });
 $('#studioFileInput')?.addEventListener('change',async e=>{
  const files=[...(e.target.files||[])];if(!files.length)return;
@@ -219,7 +227,7 @@ $('#studioFileInput')?.addEventListener('change',async e=>{
   if(updateError){alert('Arquivo enviado, mas não foi vinculado: '+updateError.message);continue;}
   studioCurrentDoc.attachments=attachments;
  }
- e.target.value='';await loadStudioDocuments();render();
+ e.target.value='';await loadStudioDocuments();updateStudioAttachmentList();
 });
 document.querySelectorAll('[data-studio-attachment]').forEach(a=>a.onclick=async e=>{
  e.preventDefault();const item=studioCurrentDoc?.attachments?.[Number(a.dataset.studioAttachment)];if(!item?.path)return;
