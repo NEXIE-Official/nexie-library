@@ -78,6 +78,24 @@ function studioProfile(){
  if(/legal|finance|chro|cfo|ceo|president|chief/.test(title))return {name:'Executive Workspace',focus:'Plans, reports, policy documents, approvals and internal documentation.',tools:['document','research','code']};
  return {name:d+' Studio',focus:'Create, organize, document and deliver your professional work.',tools:['document','design','moodboard','research']};
 }
+
+function studioStarterTemplate(type,title){
+ const sections={
+ design:['Creative concept','Visual direction','Color palette','Typography','Composition & layout','References','Final deliverables'],
+ document:['Purpose & objective','Background','Main content','Decisions & approvals','Next steps'],
+ moodboard:['Creative direction','Visual references','Color story','Textures & materials','Atmosphere & keywords','Notes'],
+ storyboard:['Sequence overview','Scene 01 — Opening','Scene 02 — Development','Scene 03 — Key moment','Scene 04 — Closing','Camera & movement notes','Audio / timing'],
+ production:['Project overview','Creative brief','Production stages','Recording / asset log','Versions & revisions','Technical notes','Delivery checklist'],
+ code:['Technical summary','Requirements','Architecture & approach','Implementation notes','Testing & QA','Known issues','Release notes'],
+ marketing:['Campaign objective','Target audience','Core message','Creative direction','Channels & content plan','Campaign calendar','KPIs & results'],
+ styling:['Styling concept','Artist / project','Look 01','Look 02','Accessories & details','Visual references','Fitting notes'],
+ choreography:['Performance concept','Song & section','Formation map / positions','Movement notes','Rehearsal log','Video references','Stage direction'],
+ research:['Research question','Scope & context','Findings','References & sources','Analysis','Recommendations'],
+ general:['Objective','Context','Work notes','References','Deliverables','Next steps']
+ };
+ const blocks=sections[type]||sections.general;
+ return '<h1>'+esc(title)+'</h1><p><em>'+esc(profile?.job_title||'N·EXIE Professional')+' · N·EXIE LIBRARY</em></p>'+blocks.map((h,i)=>'<h2>'+esc(h)+'</h2><p>'+(i===0?'Describe the purpose and expected outcome of this work.':'Add your notes, materials and decisions here.')+'</p>').join('');
+}
 const studioTypeLabels={design:'Design canvas',document:'Document',moodboard:'Moodboard',storyboard:'Storyboard',production:'Production plan',code:'Technical notes',marketing:'Campaign workspace',styling:'Styling board',choreography:'Choreography notes',research:'Research file',general:'General workspace'};
 function studioPage(){
  const studio=studioProfile();
@@ -193,7 +211,7 @@ document.querySelectorAll('[data-studio-template]').forEach(b=>b.onclick=()=>{co
 const scf=$('#studioCreateForm');
 if(scf)scf.onsubmit=async e=>{
  e.preventDefault();const d=Object.fromEntries(new FormData(scf));const btn=scf.querySelector('button.primary');if(btn)btn.disabled=true;
- const {data,error}=await supabase.from('studio_documents').insert({owner_id:profile.id,assigned_to:d.assigned_to||null,title:d.title.trim(),profession:profile.job_title||'General',workspace_type:d.workspace_type,library:d.library,collection:d.collection||null,folder_name:d.folder_name||null,body_html:'',canvas_data:{},attachments:[],status:d.assigned_to?'assigned':'draft'}).select('*').single();
+ const {data,error}=await supabase.from('studio_documents').insert({owner_id:profile.id,assigned_to:d.assigned_to||null,title:d.title.trim(),profession:profile.job_title||'General',workspace_type:d.workspace_type,library:d.library,collection:d.collection||null,folder_name:d.folder_name||null,body_html:studioStarterTemplate(d.workspace_type,d.title.trim()),canvas_data:{},attachments:[],status:d.assigned_to?'assigned':'draft'}).select('*').single();
  if(error||!data){alert('Não foi possível criar o arquivo: '+(error?.message||'erro desconhecido'));if(btn)btn.disabled=false;return;}
  $('#studioCreateDialog')?.close();scf.reset();await loadStudioDocuments();studioCurrentDoc=data;active='studioEditor';render();
 };
