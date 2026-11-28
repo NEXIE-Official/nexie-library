@@ -203,7 +203,7 @@ document.querySelectorAll('[data-studio-command]').forEach(b=>b.onclick=()=>{con
 $('#studioTextColor')?.addEventListener('input',e=>{const canvas=$('#studioCanvas');canvas?.focus();document.execCommand('foreColor',false,e.target.value);});
 $('#studioImageInput')?.addEventListener('change',async e=>{
  const file=e.target.files?.[0];if(!file)return;if(file.size>20*1024*1024){alert('A imagem deve ter até 20 MB.');e.target.value='';return;}
- const safe=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g,'_').slice(-90)||'image';const path='studio/'+profile.id+'/'+studioCurrentDoc.id+'/'+Date.now()+'_'+safe;
+ const safe=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g,'_').slice(-90)||'image';const path='studio/'+studioCurrentDoc.owner_id+'/'+studioCurrentDoc.id+'/'+Date.now()+'_'+safe;
  const {error}=await supabase.storage.from('nexie-library-assets').upload(path,file,{upsert:false,contentType:file.type||'application/octet-stream'});
  if(error){alert('Falha ao enviar imagem: '+error.message);return;}
  const {data:signed}=await supabase.storage.from('nexie-library-assets').createSignedUrl(path,3600);
@@ -219,7 +219,7 @@ $('#studioFileInput')?.addEventListener('change',async e=>{
  const files=[...(e.target.files||[])];if(!files.length)return;
  for(const file of files){
   if(file.size>30*1024*1024){alert(file.name+' excede o limite de 30 MB.');continue;}
-  const safe=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g,'_').slice(-90)||'file';const path='studio/'+profile.id+'/'+studioCurrentDoc.id+'/'+Date.now()+'_'+safe;
+  const safe=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g,'_').slice(-90)||'file';const path='studio/'+studioCurrentDoc.owner_id+'/'+studioCurrentDoc.id+'/'+Date.now()+'_'+safe;
   const {error}=await supabase.storage.from('nexie-library-assets').upload(path,file,{upsert:false,contentType:file.type||'application/octet-stream'});
   if(error){alert('Falha ao anexar '+file.name+': '+error.message);continue;}
   const attachments=[...(studioCurrentDoc.attachments||[]),{name:file.name,path,kind:file.type==='application/pdf'?'PDF':'File',type:file.type,size:file.size}];
