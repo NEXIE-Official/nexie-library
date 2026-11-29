@@ -105,6 +105,7 @@ function studioPage(){
 }
 
 function studioIsVisual(d=studioCurrentDoc){return !!d&&['design','moodboard','storyboard','styling','marketing','choreography'].includes(d.workspace_type);}
+function studioPersistableCanvasData(){const data=studioCanvasData();return {width:data.width,height:data.height,background:data.background,objects:data.objects.map(o=>{const copy={...o};delete copy.url;return copy;})};}
 function studioCanvasData(d=studioCurrentDoc){const raw=d?.canvas_data&&typeof d.canvas_data==='object'?d.canvas_data:{};return {width:1200,height:800,background:raw.background||'#ffffff',objects:Array.isArray(raw.objects)?raw.objects:[]};}
 function studioObjectMarkup(o,selected){
  const x=Math.max(0,Math.min(1200,Number(o.x)||0)),y=Math.max(0,Math.min(800,Number(o.y)||0)),w=Math.max(30,Math.min(1200,Number(o.w)||220)),h=Math.max(24,Math.min(800,Number(o.h)||120));
@@ -317,12 +318,12 @@ document.querySelectorAll('[data-studio-attachment]').forEach(a=>a.onclick=async
 });
 document.querySelectorAll('[data-studio-save]').forEach(b=>b.onclick=async()=>{
  const d=studioCurrentDoc;if(!d)return;const ownerCanAssign=d.owner_id===profile.id||profile.email==='admin@nexielibrary.com';
- const payload={title:$('#studioTitle').value.trim(),body_html:$('#studioCanvas')?cleanStudioHtml($('#studioCanvas').innerHTML):studioCurrentDoc.body_html,canvas_data:studioIsVisual()?studioCanvasData():studioCurrentDoc.canvas_data,library:$('#studioLibrary').value,folder_name:$('#studioFolder').value.trim()||null,status:$('#studioStatus').value};
+ const payload={title:$('#studioTitle').value.trim(),body_html:$('#studioCanvas')?cleanStudioHtml($('#studioCanvas').innerHTML):studioCurrentDoc.body_html,canvas_data:studioIsVisual()?studioPersistableCanvasData():studioCurrentDoc.canvas_data,library:$('#studioLibrary').value,folder_name:$('#studioFolder').value.trim()||null,status:$('#studioStatus').value};
  if(ownerCanAssign){payload.assigned_to=$('#studioAssignee').value||null;}
  if(!payload.title){alert('Informe o nome do arquivo.');return;}b.disabled=true;
  const {data,error}=await supabase.from('studio_documents').update(payload).eq('id',d.id).select('*').single();
  if(error||!data){alert('Não foi possível salvar: '+(error?.message||'verifique as permissões.'));b.disabled=false;return;}
- studioCurrentDoc={...data,body_html:await hydrateStudioHtml(data.body_html)};await loadStudioDocuments();render();alert('Arquivo salvo no N·EXIE LIBRARY.');
+ studioCurrentDoc={...data,body_html:await hydrateStudioHtml(data.body_html),canvas_data:await hydrateStudioCanvasData(data.canvas_data)};await loadStudioDocuments();render();alert('Arquivo salvo no N·EXIE LIBRARY.');
 });
 document.querySelectorAll('[data-studio-export]').forEach(b=>b.onclick=()=>{
  const title=$('#studioTitle')?.value||studioCurrentDoc?.title||'N·EXIE Document';const body=studioIsVisual()?studioExportVisualHtml(studioCanvasData()):cleanStudioHtml($('#studioCanvas')?.innerHTML||'');
