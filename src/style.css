@@ -328,3 +328,5 @@
  .studio-design-stage{min-width:520px}
  .studio-design-inspector .studio-layer-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:160px}
 }
+
+.studio-editor:has(.studio-visual-workspace)>.studio-toolbar{display:none}
