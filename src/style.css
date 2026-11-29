@@ -298,6 +298,7 @@
 .studio-visual-workspace{background:#f0f0f0;border:1px solid #e3e3e3;min-width:0}
 .studio-design-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px;background:#fff;border-bottom:1px solid #e5e5e5}
 .studio-design-tools,.studio-design-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.studio-zoom-controls{display:flex;align-items:center;gap:5px;padding:3px 5px;border:1px solid #e5e5e5;background:#fafafa}.studio-zoom-controls button{padding:6px 8px!important}.studio-zoom-controls input{width:82px;accent-color:#75529a}.studio-zoom-controls output{min-width:38px;text-align:center;font-size:10px;color:#555}.studio-zoom-controls #studioCanvasFit{font-weight:600}
 .studio-design-toolbar button,.studio-layer-order button{background:#fff;border:1px solid #ddd;padding:8px 10px;font-size:10px;color:#222;cursor:pointer}
 .studio-design-toolbar button:hover,.studio-layer-order button:hover{border-color:#888}
 .studio-design-toolbar button:disabled{opacity:.35;cursor:not-allowed}
