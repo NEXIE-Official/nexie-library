@@ -176,8 +176,7 @@ function updateStudioAttachmentList(){
  const d=studioCurrentDoc;if(!d)return;const list=$('.studio-attachments');
  if(list)list.innerHTML=(d.attachments||[]).map((a,i)=>'<div class="studio-attachment"><span>↳</span><a href="#" data-studio-attachment="'+i+'">'+esc(a.name)+'</a><small>'+esc(a.kind||'File')+'</small></div>').join('')||'<small>No attached files yet.</small>';
  const heading=$('.studio-attachments-title');if(heading)heading.textContent='ATTACHMENTS ('+(d.attachments||[]).length+')';
- bindStudioVisualEditor();
-document.querySelectorAll('[data-studio-attachment]').forEach(a=>a.onclick=async e=>{e.preventDefault();const item=studioCurrentDoc?.attachments?.[Number(a.dataset.studioAttachment)];if(!item?.path)return;const {data,error}=await supabase.storage.from('nexie-library-assets').createSignedUrl(item.path,3600);if(error||!data?.signedUrl){alert('Não foi possível abrir este anexo.');return;}window.open(data.signedUrl,'_blank','noopener');});
+ document.querySelectorAll('[data-studio-attachment]').forEach(a=>a.onclick=async e=>{e.preventDefault();const item=studioCurrentDoc?.attachments?.[Number(a.dataset.studioAttachment)];if(!item?.path)return;const {data,error}=await supabase.storage.from('nexie-library-assets').createSignedUrl(item.path,3600);if(error||!data?.signedUrl){alert('Não foi possível abrir este anexo.');return;}window.open(data.signedUrl,'_blank','noopener');});
 }
 
 function cleanStudioHtml(html){
@@ -266,7 +265,7 @@ function taskDialog(id){
     modal.remove();await loadWorkspaceData();render();
   };
 }
-function render(){const c=$('#content');const pages={overview,tasks:tasksPage,newfile:studioPage,studioEditor:studioEditorPage,project:projectAssignmentPage,artists:artistsPage,people:teamPage,chat:chatPage,support:supportPage};c.innerHTML=pages[active]();c.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n)});translateWorkspace(document.querySelector('#app'));document.querySelectorAll('.profile .avatar,.header-right .avatar').forEach(el=>{const p=directory.find(x=>x.id===profile?.id);el.innerHTML=p?.avatar_url?'<img class=avatar-photo src='+esc(p.avatar_url)+' alt='+esc(p.full_name)+'>':initials(current||'NX');});document.querySelectorAll('[data-page]').forEach(b=>b.onclick=async()=>{active=b.dataset.page;search='';if(active==='newfile')await loadStudioDocuments();render()});
+function render(){const c=$('#content');const pages={overview,tasks:tasksPage,newfile:studioPage,studioEditor:studioEditorPage,project:projectAssignmentPage,artists:artistsPage,people:teamPage,chat:chatPage,support:supportPage};c.innerHTML=pages[active]();c.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n)});translateWorkspace(document.querySelector('#app'));bindStudioVisualEditor();document.querySelectorAll('.profile .avatar,.header-right .avatar').forEach(el=>{const p=directory.find(x=>x.id===profile?.id);el.innerHTML=p?.avatar_url?'<img class=avatar-photo src='+esc(p.avatar_url)+' alt='+esc(p.full_name)+'>':initials(current||'NX');});document.querySelectorAll('[data-page]').forEach(b=>b.onclick=async()=>{active=b.dataset.page;search='';if(active==='newfile')await loadStudioDocuments();render()});
 document.querySelectorAll('[data-studio-create]').forEach(b=>b.onclick=()=>$('#studioCreateDialog')?.showModal());
 document.querySelectorAll('[data-studio-close]').forEach(b=>b.onclick=()=>$('#studioCreateDialog')?.close());
 document.querySelectorAll('[data-studio-template]').forEach(b=>b.onclick=()=>{const dlg=$('#studioCreateDialog');if(dlg){dlg.showModal();const sel=dlg.querySelector('[name="workspace_type"]');if(sel)sel.value=b.dataset.studioTemplate;}});
