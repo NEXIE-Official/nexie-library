@@ -143,7 +143,7 @@ function bindStudioVisualEditor(){
  const bindProperties=()=>{
   const data=getData(),o=data.objects.find(x=>x.id===studioCurrentDoc.selected_canvas_object);
   const color=$('#studioObjectFill');if(color)color.oninput=e=>{o.fill=e.target.value;commit(data);redraw();};
-  const text=$('#studioObjectText');if(text)text.oninput=e=>{o.text=e.target.value;commit(data);};
+  const text=$('#studioObjectText');if(text)text.oninput=e=>{o.text=e.target.value;commit(data);const node=stage.querySelector('[data-canvas-object="'+o.id+'"] .studio-text-object');if(node)node.textContent=o.text;};
   const size=$('#studioObjectFontSize');if(size)size.onchange=e=>{o.fontSize=Math.max(8,Math.min(120,Number(e.target.value)||32));commit(data);redraw();};
   const name=$('#studioObjectName');if(name)name.onchange=e=>{o.name=e.target.value;commit(data);redraw();};
  };
@@ -289,11 +289,13 @@ $('#studioImageInput')?.addEventListener('change',async e=>{
  const {data:signed}=await supabase.storage.from('nexie-library-assets').createSignedUrl(path,3600);
  if(!signed?.signedUrl){alert('Imagem enviada, mas não foi possível gerar a visualização.');return;}
  const html='<img data-studio-path="'+esc(path)+'" src="'+esc(signed.signedUrl)+'" alt="'+esc(file.name)+'">';
- $('#studioCanvas')?.focus();document.execCommand('insertHTML',false,html);
+ if(studioIsVisual()){
+  const data=studioCanvasData();data.objects.push({id:crypto.randomUUID(),type:'image',name:file.name,x:140,y:120,w:420,h:280,z:Math.max(0,...data.objects.map(o=>Number(o.z)||0))+1,path,url:signed.signedUrl});studioCurrentDoc.canvas_data=data;
+ }else{$('#studioCanvas')?.focus();document.execCommand('insertHTML',false,html);}
  const attachments=[...(studioCurrentDoc.attachments||[]),{name:file.name,path,kind:'Image',type:file.type,size:file.size}];
  const {error:updateError}=await supabase.from('studio_documents').update({attachments}).eq('id',studioCurrentDoc.id);
  if(updateError){alert('Imagem enviada, mas não foi vinculada ao arquivo: '+updateError.message);return;}
- studioCurrentDoc.attachments=attachments;e.target.value='';updateStudioAttachmentList();
+ studioCurrentDoc.attachments=attachments;e.target.value='';updateStudioAttachmentList();if(studioIsVisual())render();
 });
 $('#studioFileInput')?.addEventListener('change',async e=>{
  const files=[...(e.target.files||[])];if(!files.length)return;
