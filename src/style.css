@@ -330,3 +330,6 @@
 }
 
 .studio-editor:has(.studio-visual-workspace)>.studio-toolbar{display:none}
+
+.studio-design-tools button{white-space:nowrap}
+.studio-object [data-line-layer]{pointer-events:none}
