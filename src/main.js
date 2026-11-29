@@ -132,7 +132,8 @@ function studioExportVisualHtml(data){
  const bg=esc(data.background||'#fff');
  return '<div style="position:relative;width:100%;aspect-ratio:3/2;background:'+bg+';overflow:hidden;border:1px solid #ddd">'+(data.objects||[]).map(o=>{
  const st='position:absolute;left:'+(Number(o.x)||0)/12+'%;top:'+(Number(o.y)||0)/8+'%;width:'+(Number(o.w)||200)/12+'%;height:'+(Number(o.h)||100)/8+'%;box-sizing:border-box;';
- if(o.type==='rect'||o.type==='circle')return '<div style="'+st+'background:'+esc(o.fill||'#ccc')+';'+(o.type==='circle'?'border-radius:50%;':'')+'"></div>';\n if(o.type==='line')return '<div style="'+st+'display:flex;align-items:center"><div style="width:100%;height:'+Math.max(1,Number(o.thickness)||4)+'px;background:'+esc(o.fill||'#222')+'"></div></div>';
+ if(o.type==='rect'||o.type==='circle')return '<div style="'+st+'background:'+esc(o.fill||'#ccc')+';'+(o.type==='circle'?'border-radius:50%;':'')+'"></div>';
+ if(o.type==='line')return '<div style="'+st+'display:flex;align-items:center"><div style="width:100%;height:'+Math.max(1,Number(o.thickness)||4)+'px;background:'+esc(o.fill||'#222')+'"></div></div>';
  if(o.type==='image')return o.url?'<img src="'+esc(o.url)+'" style="'+st+'object-fit:cover">':'';
  return '<div style="'+st+'font: '+(Number(o.fontSize)||32)+'px Arial;color:'+esc(o.color||'#111')+'">'+esc(o.text||'')+'</div>';
  }).join('')+'</div>';
