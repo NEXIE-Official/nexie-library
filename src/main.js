@@ -112,7 +112,8 @@ function studioObjectMarkup(o,selected){
  const base='position:absolute;left:'+(x/12)+'%;top:'+(y/8)+'%;width:'+(w/12)+'%;height:'+(h/8)+'%;z-index:'+(Number(o.z)||1)+';box-sizing:border-box;overflow:hidden;';
  let inner='';
  if(o.type==='rect')inner='<div style="width:100%;height:100%;background:'+esc(o.fill||'#c9b4e5')+'"></div>';
- else if(o.type==='circle')inner='<div style="width:100%;height:100%;background:'+esc(o.fill||'#c9b4e5')+';border-radius:50%"></div>';\n else if(o.type==='line')inner='<div style="position:absolute;left:0;top:calc(50% - '+Math.max(1,Number(o.thickness)||4)/2+'px);width:100%;height:'+Math.max(1,Number(o.thickness)||4)+'px;background:'+esc(o.fill||'#222222')+'"></div>';
+ else if(o.type==='circle')inner='<div style="width:100%;height:100%;background:'+esc(o.fill||'#c9b4e5')+';border-radius:50%"></div>';
+ else if(o.type==='line')inner='<div style="position:absolute;left:0;top:calc(50% - '+Math.max(1,Number(o.thickness)||4)/2+'px);width:100%;height:'+Math.max(1,Number(o.thickness)||4)+'px;background:'+esc(o.fill||'#222222')+'"></div>';
  else if(o.type==='image')inner='<img draggable="false" alt="" src="'+esc(o.url||'')+'" style="width:100%;height:100%;object-fit:cover;display:block">';
  else inner='<div style="width:100%;height:100%;display:flex;align-items:center;white-space:pre-wrap;color:'+esc(o.color||'#171717')+';font-size:'+Math.max(8,Math.min(120,Number(o.fontSize)||32))+'px;font-weight:'+(o.bold?'700':'400')+'">'+esc(o.text||'Double-click to edit')+'</div>';
  return '<div class="studio-object '+(selected?'is-selected':'')+'" data-canvas-object="'+esc(o.id)+'" style="'+base+'">'+inner+(selected?'<button class="studio-resize-handle" type="button" data-canvas-resize="'+esc(o.id)+'" aria-label="Resize object"></button>':'')+'</div>';
