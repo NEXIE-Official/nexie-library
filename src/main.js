@@ -85,22 +85,89 @@ function studioProfile(){
 function studioToolLabel(type){const studio=studioProfile();return studio.labels?.[type]||studioTypeLabels[type]||'Workspace';}
 
 function studioStarterTemplate(type,title){
+ const role=(profile?.job_title||'').toLowerCase();
  const sections={
- design:['Creative concept','Visual direction','Color palette','Typography','Composition & layout','References','Final deliverables'],
- document:['Purpose & objective','Background','Main content','Decisions & approvals','Next steps'],
- moodboard:['Creative direction','Visual references','Color story','Textures & materials','Atmosphere & keywords','Notes'],
- storyboard:['Sequence overview','Scene 01 — Opening','Scene 02 — Development','Scene 03 — Key moment','Scene 04 — Closing','Camera & movement notes','Audio / timing'],
- production:['Project overview','Creative brief','Production stages','Recording / asset log','Versions & revisions','Technical notes','Delivery checklist'],
- code:['Technical summary','Requirements','Architecture & approach','Implementation notes','Testing & QA','Known issues','Release notes'],
- marketing:['Campaign objective','Target audience','Core message','Creative direction','Channels & content plan','Campaign calendar','KPIs & results'],
- styling:['Styling concept','Artist / project','Look 01','Look 02','Accessories & details','Visual references','Fitting notes'],
- choreography:['Performance concept','Song & section','Formation map / positions','Movement notes','Rehearsal log','Video references','Stage direction'],
- research:['Research question','Scope & context','Findings','References & sources','Analysis','Recommendations'],
- general:['Objective','Context','Work notes','References','Deliverables','Next steps']
+  design:['Creative concept','Visual direction','Color palette','Typography','Composition & layout','References','Final deliverables'],
+  document:['Purpose & objective','Background','Main content','Decisions & approvals','Next steps'],
+  moodboard:['Creative direction','Visual references','Color story','Textures & materials','Atmosphere & keywords','Notes'],
+  storyboard:['Sequence overview','Scene 01 — Opening','Scene 02 — Development','Scene 03 — Key moment','Scene 04 — Closing','Camera & movement notes','Audio / timing'],
+  production:['Project overview','Creative brief','Production stages','Recording / asset log','Versions & revisions','Technical notes','Delivery checklist'],
+  code:['Technical summary','Requirements','Architecture & approach','Implementation notes','Testing & QA','Known issues','Release notes'],
+  marketing:['Campaign objective','Target audience','Core message','Creative direction','Channels & content plan','Campaign calendar','KPIs & results'],
+  styling:['Styling concept','Artist / project','Look 01','Look 02','Accessories & details','Visual references','Fitting notes'],
+  choreography:['Performance concept','Song & section','Formation map / positions','Movement notes','Rehearsal log','Video references','Stage direction'],
+  research:['Research question','Scope & context','Findings','References & sources','Analysis','Recommendations'],
+  general:['Objective','Context','Work notes','References','Deliverables','Next steps']
  };
- const blocks=sections[type]||sections.general;
- return '<h1>'+esc(title)+'</h1><p><em>'+esc(profile?.job_title||'N·EXIE Professional')+' · N·EXIE LIBRARY</em></p>'+blocks.map((h,i)=>'<h2>'+esc(h)+'</h2><p>'+(i===0?'Describe the purpose and expected outcome of this work.':'Add your notes, materials and decisions here.')+'</p>').join('');
+ const roleTemplates=[
+  [/human resources|\\bchro\\b|hr manager|people|talent acquisition|recruit/,{
+   document:['Role & hiring requisition','Position requirements','Candidate records','Interview notes & scorecards','Selection rationale','Offer & approval record','Confidentiality & retention'],
+   research:['Hiring market & talent pool','Role benchmark','Candidate sourcing channels','Candidate comparison criteria','Assessment findings','Risks & recommendations'],
+   production:['Onboarding milestones','Pre-boarding checklist','First-week schedule','30 / 60 / 90-day plan','Training assignments','Manager check-ins','Completion & feedback'],
+   marketing:['Employer value proposition','Role announcement','Target talent audience','Recruitment campaign assets','Publishing schedule','Application funnel','Campaign results']
+  }],
+  [/legal|counsel|compliance/,{
+   document:['Matter overview','Parties & scope','Key terms and obligations','Risk review','Redlines & revisions','Approval record','Execution & renewal dates'],
+   research:['Legal question','Applicable jurisdictions','Source materials','Regulatory requirements','Findings & risk assessment','Recommended actions'],
+   production:['Matter intake','Responsible reviewer','Review milestones','Required approvals','Open issues','Execution checklist','Renewal / compliance dates']
+  }],
+  [/finance|\\bcfo\\b|account/,{
+   document:['Reporting period','Budget assumptions','Revenue & cost summary','Department allocations','Variance analysis','Approval record','Action items'],
+   research:['Financial question','Source data & assumptions','Market / cost benchmarks','Scenario comparison','Risk & sensitivity analysis','Recommendations'],
+   production:['Purchase request','Vendor & quotation details','Budget availability','Approval chain','Payment milestones','Receipt & reconciliation','Close-out status']
+  }],
+  [/developer|engineer|technology|\\bcto\\b|tech lead|security/,{
+   code:['Problem statement','Acceptance criteria','System architecture','Implementation plan','Code & repository links','Test coverage','Security review','Release & rollback plan'],
+   document:['Technical decision','Context & constraints','Options considered','Chosen approach','Security & privacy impact','Dependencies','Approvals & follow-up'],
+   research:['Technical question','Documentation & sources','Threat / dependency review','Proof of concept','Test results','Findings & recommendation'],
+   production:['Release scope','Build & QA milestones','Test matrix','Known issues','Deployment checklist','Monitoring plan','Rollback & post-release review']
+  }],
+  [/\\bceo\\b|president|chief strategy|\\bcso\\b|\\bcoo\\b|executive/,{
+   document:['Executive summary','Strategic context','Objectives & key results','Options & trade-offs','Decision & rationale','Owners & accountability','Review date'],
+   research:['Strategic question','Internal and external context','Industry benchmark','Opportunities & threats','Scenario analysis','Recommendations'],
+   production:['Operating objective','Workstreams & owners','Milestones','Dependencies','Performance indicators','Escalations','Executive review']
+  }],
+  [/marketing|public relations|\\bpr\\b|brand/,{
+   marketing:['Campaign brief','Audience & insight','Positioning & key message','Channel strategy','Creative deliverables','Publishing calendar','Measurement & reporting'],
+   document:['Communication objective','Audience & stakeholders','Key messages','Press / media materials','Approval & embargo notes','Distribution list','Coverage report'],
+   research:['Audience insight','Competitor & market scan','Cultural / trend references','Source links','Key findings','Communication recommendations']
+  }],
+  [/a&r/,{
+   research:['Artist / repertoire brief','Song or demo details','Creative fit & identity','Composition / production review','Reference tracks','Evaluation notes','Recommendation & next steps'],
+   production:['Release overview','Tracklist & versions','Recording milestones','Credits & metadata','Approvals','Delivery assets','Release readiness'],
+   document:['Evaluation objective','Creative strengths','Areas for development','Repertoire considerations','Feedback record','Decision & rationale']
+  }],
+  [/artist operations/,{
+   production:['Artist / project overview','Schedule & commitments','Responsible contacts','Travel / logistics notes','Dependencies & approvals','Daily run of show','Post-activity report'],
+   document:['Artist development objective','Current status','Support requirements','Stakeholder notes','Decisions & follow-ups'],
+   research:['Development question','Progress evidence','Reference materials','Findings','Recommended support']
+  }],
+  [/producer|producing director/,{
+   production:['Production brief','Creative & technical requirements','Session / shoot schedule','Personnel & responsibilities','Equipment / location needs','Version tracking','Delivery specifications'],
+   storyboard:['Sequence & narrative','Scene breakdown','Shot / performance notes','Camera & movement','Audio / music cues','Transition notes','Continuity checklist'],
+   research:['Creative references','Sound / visual direction','Technical references','Source links','Production implications','Recommendations']
+  }],
+  [/choreograph|performance/,{
+   choreography:['Performance objective','Music sections & counts','Formation diagrams','Movement vocabulary','Transitions & spacing','Camera / stage blocking','Rehearsal feedback'],
+   storyboard:['Stage / camera overview','Opening formation','Verse & chorus blocking','Dance break','Ending formation','Camera positions','Lighting & stage cues'],
+   production:['Rehearsal schedule','Cast & formation assignments','Studio / stage requirements','Milestones','Notes & revisions','Run-through checklist']
+  }],
+  [/fashion|styling|wardrobe/,{
+   styling:['Concept & reference era','Artist / member','Look breakdown','Garments & accessories','Fabric / color / silhouette','Fitting & alteration notes','Final continuity photos'],
+   research:['Trend / collection research','Designer & runway references','Silhouette & material study','Cultural context','Source links','Application to project'],
+   document:['Look ID & purpose','Garment inventory','Sizing & fitting notes','Alterations','Accessories & beauty coordination','Continuity / return status']
+  }],
+  [/beauty|image director|photograph|retouch/,{
+   design:['Image direction','Composition & crop','Lighting & color treatment','Retouching notes','Reference images','Final selects'],
+   storyboard:['Shoot concept','Setup & framing','Lighting diagram notes','Pose / expression direction','Lens & camera notes','Shot priority','Selects checklist'],
+   document:['Shoot brief','Talent & usage details','Shot list','Retouching instructions','Approval rounds','Final delivery specs']
+  }]
+ ];
+ let blocks=sections[type]||sections.general;
+ for(const [pattern,templates] of roleTemplates){if(pattern.test(role)&&templates[type]){blocks=templates[type];break;}}
+ return '<h1>'+esc(title)+'</h1><p><em>'+esc(profile?.job_title||'N·EXIE Professional')+' · N·EXIE LIBRARY</em></p>'+blocks.map((h,i)=>'<h2>'+esc(h)+'</h2><p>'+(i===0?'Define the purpose, owner and expected outcome of this work.':'Add the relevant details, evidence, decisions, links and deliverables here.')+'</p>').join('');
 }
+
 const studioTypeLabels={design:'Design canvas',document:'Document',moodboard:'Moodboard',storyboard:'Storyboard',production:'Production plan',code:'Technical notes',marketing:'Campaign workspace',styling:'Styling board',choreography:'Choreography notes',research:'Research file',general:'General workspace'};
 function studioPage(){
  const studio=studioProfile();
