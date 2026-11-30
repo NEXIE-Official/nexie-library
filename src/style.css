@@ -334,3 +334,15 @@
 
 .studio-design-tools button{white-space:nowrap}
 .studio-object [data-line-layer]{pointer-events:none}
+
+
+/* Visual reference research */
+.studio-research{border-top:1px solid #e8e4eb;margin-top:18px;padding-top:16px}
+.studio-research h3{margin:7px 0 8px!important}
+.studio-research p{font-size:10px;line-height:1.55;color:#777;margin:0 0 12px}
+.studio-research input,.studio-research select{width:100%;min-width:0;margin:0 0 8px;padding:9px;border:1px solid #ded9e4;background:#fff;color:#28232e;font:11px Arial,sans-serif}
+.studio-research-actions{display:grid;gap:7px;margin-top:4px}
+.studio-research-actions button{padding:9px 8px;border:1px solid #d9d1e1;background:#fff;color:#49365f;font-size:10px;cursor:pointer}
+.studio-research-actions button.primary{background:#49365f;color:#fff;border-color:#49365f}
+.studio-research>small{display:block;margin-top:10px;color:#888;font-size:9px;line-height:1.5}
+@media(max-width:760px){.studio-research{position:static}.studio-inspector{position:static}}
