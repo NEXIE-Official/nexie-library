@@ -359,3 +359,14 @@
 .studio-tool-card span{font-size:9px;letter-spacing:.08em;font-weight:700;margin-top:3px}
 .studio-toolkit-note{display:block;margin-top:12px;font-size:10px;line-height:1.5;color:var(--muted,#777)}
 @media(max-width:720px){.studio-toolkit-grid{grid-template-columns:1fr 1fr}}
+
+
+/* Visual studio alignment and grid controls */
+.studio-align-tools{display:grid;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e7e4e1)}
+.studio-align-tools>span{font-size:9px;letter-spacing:.12em;font-weight:700;color:var(--muted,#777)}
+.studio-align-tools>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.studio-align-tools button{padding:7px 5px;border:1px solid var(--line,#e7e4e1);border-radius:6px;background:var(--surface,#fff);font-size:10px;color:inherit}
+.studio-align-tools button:hover{border-color:var(--ink,#333)}
+#studioGridToggle[aria-pressed="true"]{background:var(--ink,#222);color:#fff}
+.studio-design-stage.studio-grid-visible{background-image:linear-gradient(to right,rgba(110,110,110,.16) 1px,transparent 1px),linear-gradient(to bottom,rgba(110,110,110,.16) 1px,transparent 1px);background-size:5% 5%}
+.studio-property-note{font-size:10px;line-height:1.5;color:var(--muted,#777)}
