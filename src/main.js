@@ -85,7 +85,7 @@ function studioProfile(){
 function studioToolLabel(type){const studio=studioProfile();return studio.labels?.[type]||studioTypeLabels[type]||'Workspace';}
 
 function studioProfessionalToolkit(){
- const role=(profile?.job_title||'').toLowerCase();
+ const role=[profile?.job_title,profile?.department].filter(Boolean).join(' ').toLowerCase();
  const packs=[
   [/artistic director|creative director|art director/,[['Milanote','Creative boards & planning','https://milanote.com/'],['Figma','Collaborative visual design','https://www.figma.com/'],['Photoshop','Image editing & compositing','https://www.adobe.com/products/photoshop.html'],['Illustrator','Vector graphics & identity','https://www.adobe.com/products/illustrator.html'],['DaVinci Resolve','Video editing & color finishing','https://www.blackmagicdesign.com/products/davinciresolve'],['Boords','Storyboards & animatics','https://boords.com/'],['StudioBinder','Shot lists & production planning','https://www.studiobinder.com/'],['Pinterest','Visual reference discovery','https://www.pinterest.com/']]],
   [/designer|ui\/ux|visual|brand/,[['Figma','Interface design & prototyping','https://www.figma.com/'],['Illustrator','Vector design','https://www.adobe.com/products/illustrator.html'],['Photoshop','Image editing','https://www.adobe.com/products/photoshop.html'],['InDesign','Editorial & layout design','https://www.adobe.com/products/indesign.html'],['Canva','Campaign layouts','https://www.canva.com/'],['Miro','Visual collaboration','https://miro.com/']]],
