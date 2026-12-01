@@ -346,3 +346,16 @@
 .studio-research-actions button.primary{background:#49365f;color:#fff;border-color:#49365f}
 .studio-research>small{display:block;margin-top:10px;color:#888;font-size:9px;line-height:1.5}
 @media(max-width:760px){.studio-research{position:static}.studio-inspector{position:static}}
+
+/* Role-based professional software directory */
+.studio-toolkit{margin-top:26px;padding-top:22px;border-top:1px solid var(--line,#e7e4e1)}
+.studio-toolkit h3{margin:7px 0 5px;font-size:17px}
+.studio-toolkit>p{font-size:12px;line-height:1.6;color:var(--muted,#777);margin:0 0 14px}
+.studio-toolkit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.studio-tool-card{display:flex;flex-direction:column;gap:6px;min-width:0;padding:11px;border:1px solid var(--line,#e7e4e1);border-radius:9px;text-decoration:none;color:inherit;background:var(--surface,#fff);transition:border-color .2s,transform .2s}
+.studio-tool-card:hover{border-color:var(--ink,#333);transform:translateY(-1px)}
+.studio-tool-card b{font-size:12px}
+.studio-tool-card small{font-size:10px;line-height:1.45;color:var(--muted,#777);min-height:28px}
+.studio-tool-card span{font-size:9px;letter-spacing:.08em;font-weight:700;margin-top:3px}
+.studio-toolkit-note{display:block;margin-top:12px;font-size:10px;line-height:1.5;color:var(--muted,#777)}
+@media(max-width:720px){.studio-toolkit-grid{grid-template-columns:1fr 1fr}}
