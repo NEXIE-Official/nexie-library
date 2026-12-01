@@ -391,3 +391,16 @@
 .hr-score-history-row span{display:grid;gap:3px}.hr-score-history-row small{color:var(--muted,#777)}.hr-score-history-row strong{white-space:nowrap}
 #studioHrScoreStatus{min-height:16px;color:var(--muted,#777)}
 @media(min-width:900px){.hr-score-row{grid-template-columns:minmax(130px,.8fr) minmax(180px,1.2fr);align-items:start}}
+
+
+/* Finance and procurement request workspace */
+.studio-finance-procurement{margin-top:24px;padding:18px;border:1px solid var(--line,#dedbd5);border-radius:12px;background:var(--panel,#fff)}
+.studio-finance-procurement h3{margin:8px 0}.studio-finance-procurement>p,.studio-finance-procurement .studio-toolkit-note{font-size:12px;line-height:1.55;color:var(--muted,#777)}
+.studio-finance-procurement form{display:grid;gap:12px;margin-top:14px}.studio-finance-procurement label{display:grid;gap:6px;font-size:12px;font-weight:600}
+.studio-finance-procurement input,.studio-finance-procurement select,.studio-finance-procurement textarea{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line,#dedbd5);border-radius:7px;background:var(--surface,#fff);color:inherit;font:inherit;font-weight:400}
+.finance-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.finance-request-list{display:grid;gap:10px;margin-top:18px;font-size:12px}.finance-request-card{padding:12px;border:1px solid var(--line,#dedbd5);border-radius:9px;display:grid;gap:9px}
+.finance-request-head,.finance-request-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}.finance-request-head span{display:grid;gap:3px}.finance-request-head small,.finance-request-meta,.finance-request-card p{color:var(--muted,#777)}
+.finance-request-head strong{white-space:nowrap}.finance-request-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px}.finance-request-card p{margin:0;line-height:1.5;overflow-wrap:anywhere}.finance-request-card a{width:max-content}
+.finance-request-foot{flex-wrap:wrap}.finance-request-foot>span:last-child{display:flex;gap:6px}.finance-request-foot button{padding:6px 9px;border:1px solid var(--line,#dedbd5);border-radius:6px;background:transparent;color:inherit;font:inherit}
+.finance-status{font-weight:700}.finance-request-foot small{color:var(--muted,#777)}
